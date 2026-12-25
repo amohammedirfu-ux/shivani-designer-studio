@@ -5,21 +5,21 @@ ChevronRight, CheckCircle2
 } from 'lucide-react';
 import { HERO_SLIDES, formatINR, useApp } from './core';
 import { TextileArtwork, ProductCard, Stars } from './ui';
-export const HomePage = () => {
+​export const HomePage = () => {
 const { products, categories, navigate } = useApp();
 const [slide, setSlide] = useState(0);
-useEffect(() => {
+​useEffect(() => {
 const id = setInterval(() => setSlide((s) => (s + 1) % HERO_SLIDES.length), 6000);
 return () => clearInterval(id);
 }, []);
-const hero = HERO_SLIDES[slide];
+​const hero = HERO_SLIDES[slide];
 const newArrivals = products.filter((p) => p.tags?.includes('newArrival')).slice(0, 4);
 const bestSellers = products.filter((p) => p.tags?.includes('bestSeller')).slice(0, 8);
 const trending = products.filter((p) => p.tags?.includes('trending')).slice(0, 4);
 const featured = products.filter((p) => p.tags?.includes('featured')).slice(0, 4);
-return (
+​return (
 <div className="space-y-14 sm:space-y-20">
-<section className="relative overflow-hidden" style={{ background: linear-gradient(125deg, ${hero.bg1}, ${hero.bg2}) }}>
+<section className="relative overflow-hidden" style={{ background: 'linear-gradient(125deg, ' + hero.bg1 + ', ' + hero.bg2 + ')' }}>
 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-8 items-center">
 <div className="lg:col-span-7 text-[#FBF7F2] z-10">
 <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#C6A15B]/50 text-[#E5C158] text-xs uppercase tracking-[0.2em] font-semibold mb-5">
@@ -50,13 +50,13 @@ Explore All
 <button
 key={s.id}
 onClick={() => setSlide(idx)}
-aria-label={Slide ${idx + 1}}
-className={h-1.5 rounded-full transition-all ${idx === slide ? 'w-10 bg-[#C6A15B]' : 'w-3 bg-white/35'}}
+aria-label={'Slide ' + (idx + 1)}
+className={'h-1.5 rounded-full transition-all ' + (idx === slide ? 'w-10 bg-[#C6A15B]' : 'w-3 bg-white/35')}
 />
 ))}
 </div>
 </div>
-<div className="lg:col-span-5 hidden sm:grid grid-cols-2 gap-4 items-end">
+​<div className="lg:col-span-5 hidden sm:grid grid-cols-2 gap-4 items-end">
 <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-[#C6A15B]/40 transform -rotate-2">
 <TextileArtwork color={hero.bg2} accent={hero.accent} viewIndex={0} label="heroA" />
 </div>
@@ -66,7 +66,7 @@ className={h-1.5 rounded-full transition-all ${idx === slide ? 'w-10 bg-[#C6A15B
 </div>
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-12 relative z-20">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-12 relative z-20">
 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-white rounded-2xl border border-[#E8DCCB] shadow-lg p-4 sm:p-6">
 {[
 { icon: Award, title: 'Pure Handloom', sub: 'Certified master weaves' },
@@ -86,7 +86,7 @@ className={h-1.5 rounded-full transition-all ${idx === slide ? 'w-10 bg-[#C6A15B
 ))}
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
 <div>
 <div className="text-[11px] uppercase tracking-[0.22em] text-[#8C6A26] font-bold">Curated Departments</div>
@@ -117,7 +117,7 @@ Explore <ChevronRight className="w-3 h-3" />
 ))}
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="flex items-end justify-between mb-6">
 <div>
 <div className="text-[11px] uppercase tracking-[0.22em] text-[#8C6A26] font-bold">Fresh From The Loom</div>
@@ -131,7 +131,7 @@ See All <ChevronRight className="w-4 h-4" />
 {newArrivals.map((p) => <ProductCard key={p.id} product={p} />)}
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="rounded-3xl bg-[#420D17] overflow-hidden border border-[#C6A15B]/40 grid lg:grid-cols-12 items-center">
 <div className="lg:col-span-6 p-8 sm:p-12 text-[#FBF7F2]">
 <span className="text-[11px] uppercase tracking-[0.24em] text-[#E5C158] font-semibold">Signature Showcase</span>
@@ -156,7 +156,7 @@ Shop Featured Edit
 </div>
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="flex items-end justify-between mb-6">
 <div>
 <div className="text-[11px] uppercase tracking-[0.22em] text-[#8C6A26] font-bold">Most Loved Drapes</div>
@@ -170,7 +170,7 @@ Shop All <ChevronRight className="w-4 h-4" />
 {bestSellers.map((p) => <ProductCard key={p.id} product={p} />)}
 </div>
 </section>
-<section className="bg-[#F5EFE6] py-14 border-y border-[#E8DCCB]">
+​<section className="bg-[#F5EFE6] py-14 border-y border-[#E8DCCB]">
 <div className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="flex items-end justify-between mb-6">
 <div>
@@ -183,7 +183,7 @@ Shop All <ChevronRight className="w-4 h-4" />
 </div>
 </div>
 </section>
-<section className="max-w-7xl mx-auto px-4 sm:px-6">
+​<section className="max-w-7xl mx-auto px-4 sm:px-6">
 <div className="text-center max-w-2xl mx-auto mb-10">
 <div className="text-[11px] uppercase tracking-[0.22em] text-[#8C6A26] font-bold">Verified Patrons</div>
 <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#420D17] mt-1">Voices from Our Studio</h2>
