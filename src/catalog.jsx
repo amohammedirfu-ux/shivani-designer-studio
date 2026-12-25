@@ -30,7 +30,7 @@ if (!p.tags?.includes('specialOffer') && p.price <= p.discountPrice) return fals
 } else if (p.category !== selectedCategory) return false;
 }
 if (q) {
-const hay = ${p.name} ${p.category} ${p.description} ${p.fabric} ${(p.colors || []).map((c) => c.name).join(' ')}.toLowerCase();
+const hay = (p.name + ' ' + p.category + ' ' + p.description + ' ' + p.fabric + ' ' + (p.colors || []).map((c) => c.name).join(' ')).toLowerCase();
 if (!hay.includes(q)) return false;
 }
 if (p.discountPrice > maxPrice) return false;
@@ -117,7 +117,7 @@ Search: "{searchQuery}" <X className="w-3 h-3" />
 </div>
 )}
 <div className="grid lg:grid-cols-12 gap-8 mt-6">
-<aside className={${showFilters ? 'block' : 'hidden'} lg:block lg:col-span-3 space-y-6 bg-white p-5 rounded-2xl border border-[#E8DCCB] h-fit sticky top-28}>
+<aside className={(showFilters ? 'block' : 'hidden') + ' lg:block lg:col-span-3 space-y-6 bg-white p-5 rounded-2xl border border-[#E8DCCB] h-fit sticky top-28'}>
 <div>
 <h3 className="font-serif text-lg font-bold text-[#420D17] mb-3">Categories</h3>
 <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
@@ -125,7 +125,7 @@ Search: "{searchQuery}" <X className="w-3 h-3" />
 <button
 key={name}
 onClick={() => setSelectedCategory(name)}
-className={w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors ${ selectedCategory === name ? 'bg-[#5A1421] text-white font-semibold' : 'text-[#261C1B] hover:bg-[#F5EFE6]' }}
+className={'w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors ' + (selectedCategory === name ? 'bg-[#5A1421] text-white font-semibold' : 'text-[#261C1B] hover:bg-[#F5EFE6]')}
 >
 {name}
 </button>
@@ -164,7 +164,7 @@ className="w-full px-3 py-2 rounded-xl border border-[#D8C5AD] text-xs outline-n
 key={name}
 title={name}
 onClick={() => setSelectedColor(selectedColor === name ? '' : name)}
-className={w-7 h-7 rounded-full border-2 transition-transform ${selectedColor === name ? 'border-[#5A1421] scale-110 ring-2 ring-[#C6A15B]/50' : 'border-[#E8DCCB]'}}
+className={'w-7 h-7 rounded-full border-2 transition-transform ' + (selectedColor === name ? 'border-[#5A1421] scale-110 ring-2 ring-[#C6A15B]/50' : 'border-[#E8DCCB]')}
 style={{ backgroundColor: hex }}
 />
 ))}
@@ -186,9 +186,9 @@ style={{ backgroundColor: hex }}
 <button
 key={r}
 onClick={() => setMinRating(r)}
-className={px-2.5 py-1 rounded-lg border text-[11px] ${minRating === r ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'border-[#D8C5AD]'}}
+className={'px-2.5 py-1 rounded-lg border text-[11px] ' + (minRating === r ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'border-[#D8C5AD]')}
 >
-{r === 0 ? 'All' : ${r}★+}
+{r === 0 ? 'All' : r + '★+'}
 </button>
 ))}
 </div>
