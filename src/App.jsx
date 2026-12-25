@@ -136,7 +136,7 @@ return;
 }
 const chosenColor = color || product.colors?.[0] || { name: 'Default', hex: '#5A1421' };
 const chosenSize = size || product.sizes?.[0] || 'Free Size';
-const key = ${product.id}__${chosenColor.name}__${chosenSize};
+const key = product.id + '::' + chosenColor.name + '::' + chosenSize;
 setCart((prev) => {
 const existing = prev.find((item) => item.key === key);
 if (existing) {
@@ -149,7 +149,7 @@ price: product.price, discountPrice: product.discountPrice, stock: product.stock
 color: chosenColor, size: chosenSize, qty: Math.min(product.stock, qty)
 }];
 });
-showToast(Added "${product.name}" to your bag.);
+showToast('Added "' + product.name + '" to your bag.');
 setCartOpen(true);
 };
 const updateCartQty = (key, nextQty) => {
@@ -181,13 +181,13 @@ const applyCouponCode = (rawCode) => {
 const code = (rawCode || '').trim().toUpperCase();
 if (!code) return showToast('Please enter a coupon code.', 'warning');
 const found = coupons.find((c) => c.code.toUpperCase() === code && c.active !== false);
-if (!found) return showToast(Coupon "${code}" is invalid or expired., 'error');
+if (!found) return showToast('Coupon "' + code + '" is invalid or expired.', 'error');
 const subtotal = cart.reduce((s, i) => s + i.discountPrice * i.qty, 0);
 if (subtotal < (found.minCart || 0)) {
-return showToast(Minimum cart value of ${formatINR(found.minCart)} required for ${found.code}., 'warning');
+return showToast('Minimum cart value of ' + formatINR(found.minCart) + ' required for ' + found.code + '.', 'warning');
 }
 setAppliedCoupon(found);
-showToast(Coupon ${found.code} applied!);
+showToast('Coupon ' + found.code + ' applied!');
 };
 const removeCoupon = () => {
 setAppliedCoupon(null);
@@ -291,8 +291,8 @@ setNotifications((prev) => [n, ...prev]);
 if (user && db) await setDoc(userDoc(user.uid, 'notifications', id), n).catch(() => {});
 };
 const placeOrder = async ({ address, paymentMethod, paymentSuccess, couponCode }) => {
-const orderId = SDS-${todayCode()}-${Math.floor(1000 + Math.random() * 9000)};
-const transactionId = paymentSuccess ? pay_SDS_${Date.now().toString(36).toUpperCase()} : fail_${Date.now().toString(36).toUpperCase()};
+const orderId = 'SDS-' + todayCode() + '-' + Math.floor(1000 + Math.random() * 9000);
+const transactionId = paymentSuccess ? 'pay_SDS_' + Date.now().toString(36).toUpperCase() : 'fail_' + Date.now().toString(36).toUpperCase();
 const est = new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const order = {
 id: orderId, orderId, transactionId, address, paymentMethod,
@@ -308,10 +308,10 @@ const line = cart.find((c) => c.productId === p.id);
 return line ? { ...p, stock: Math.max(0, p.stock - line.qty) } : p;
 }));
 setCart([]); setAppliedCoupon(null);
-pushNotification('Order & Payment Confirmed', Order ${orderId} confirmed (${transactionId}). Estimated delivery: ${est}.);
-showToast(Order ${orderId} confirmed!);
+pushNotification('Order & Payment Confirmed', 'Order ' + orderId + ' confirmed (' + transactionId + '). Estimated delivery: ' + est + '.');
+showToast('Order ' + orderId + ' confirmed!');
 } else {
-pushNotification('Payment Failed', Payment for ${orderId} did not complete. Order remains unpaid.);
+pushNotification('Payment Failed', 'Payment for ' + orderId + ' did not complete. Order remains unpaid.');
 showToast('Payment failed — order not marked paid.', 'error');
 }
 return order;
@@ -319,20 +319,20 @@ return order;
 const cancelOrder = async (orderId) => {
 setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status: 'Cancelled' } : o));
 if (user && db) await updateDoc(userDoc(user.uid, 'orders', orderId), { status: 'Cancelled' }).catch(() => {});
-pushNotification('Order Cancelled', Order ${orderId} has been cancelled.);
-showToast(Order ${orderId} cancelled.);
+pushNotification('Order Cancelled', 'Order ' + orderId + ' has been cancelled.');
+showToast('Order ' + orderId + ' cancelled.');
 };
 const requestReturn = async (orderId) => {
 setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status: 'Return Requested' } : o));
 if (user && db) await updateDoc(userDoc(user.uid, 'orders', orderId), { status: 'Return Requested' }).catch(() => {});
-pushNotification('Return Requested', Return/exchange request logged for ${orderId}.);
-showToast(Return request submitted for ${orderId}.);
+pushNotification('Return Requested', 'Return/exchange request logged for ' + orderId + '.');
+showToast('Return request submitted for ' + orderId + '.');
 };
 const updateOrderStatus = async (orderId, status) => {
 setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status } : o));
 if (user && db) await updateDoc(userDoc(user.uid, 'orders', orderId), { status }).catch(() => {});
-pushNotification('Order Status Updated', Order ${orderId} is now "${status}".);
-showToast(Updated ${orderId} to ${status});
+pushNotification('Order Status Updated', 'Order ' + orderId + ' is now "' + status + '".');
+showToast('Updated ' + orderId + ' to ' + status);
 };
 const addReview = async (rev) => {
 const id = 'rev-' + Date.now();
@@ -357,7 +357,7 @@ specs: { Fabric: p.fabric, Origin: 'India' }, rating: 5.0, reviewCount: 0
 };
 setProducts((prev) => [full, ...prev]);
 if (db) await setDoc(pubDoc('products', id), full).catch(() => {});
-showToast(Added "${p.name}");
+showToast('Added "' + p.name + '"');
 };
 const updateProductStock = async (id, stock) => {
 setProducts((prev) => prev.map((p) => p.id === id ? { ...p, stock } : p));
@@ -369,10 +369,10 @@ if (db) await deleteDoc(pubDoc('products', id)).catch(() => {});
 showToast('Product deleted.');
 };
 const addCoupon = async (c) => {
-const full = { ...c, id: c.code, desc: c.type === 'percent' ? ${c.value}% off above ${formatINR(c.minCart)} : Flat ${formatINR(c.value)} off, active: true };
+const full = { ...c, id: c.code, desc: c.type === 'percent' ? c.value + '% off above ' + formatINR(c.minCart) : 'Flat ' + formatINR(c.value) + ' off', active: true };
 setCoupons((prev) => [full, ...prev]);
 if (db) await setDoc(pubDoc('coupons', c.code), full).catch(() => {});
-showToast(Coupon ${c.code} created.);
+showToast('Coupon ' + c.code + ' created.');
 };
 const value = {
 user, userProfile, isAdmin,
@@ -393,7 +393,7 @@ showToast
 return (
 <AppContext.Provider value={value}>
 <div className="min-h-screen flex flex-col bg-[#FBF7F2] text-[#261C1B] font-sans antialiased">
-<style>{.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; } .font-sans { font-family: 'Inter', system-ui, sans-serif; } .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }}</style>
+<style>{".font-serif { font-family: 'Cormorant Garamond', Georgia, serif; } .font-sans { font-family: 'Inter', system-ui, sans-serif; } .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }"}</style>
 <Header />
 <main className="flex-1">
 {page === 'home' && <HomePage />}
@@ -418,12 +418,4 @@ return (
 )}
 {page === 'admin-login' && <AdminLoginPage />}
 {page === 'admin' && <AdminDashboard />}
-{['about', 'contact', 'faq', 'privacy', 'terms', 'shipping', 'returns'].includes(page) && <InfoPage type={page} />}
-</main>
-<Footer />
-<CartDrawer />
-<ToastStack toasts={toasts} dismiss={dismissToast} />
-</div>
-</AppContext.Provider>
-);
-}
+{['about', 'contact', 'faq', 'privacy', 'terms', 'shipping', 'returns'].includes(page) && <I
