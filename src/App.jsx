@@ -418,4 +418,12 @@ return (
 )}
 {page === 'admin-login' && <AdminLoginPage />}
 {page === 'admin' && <AdminDashboard />}
-{['about', 'contact', 'faq', 'privacy', 'terms', 'shipping', 'returns'].includes(page) && <I
+{['about', 'contact', 'faq', 'privacy', 'terms', 'shipping', 'returns'].includes(page) && <InfoPage type={page} />}
+</main>
+<Footer />
+<CartDrawer />
+<ToastStack toasts={toasts} dismiss={dismissToast} />
+</div>
+</AppContext.Provider>
+);
+}
