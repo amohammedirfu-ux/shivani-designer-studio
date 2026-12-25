@@ -48,7 +48,7 @@ Track
 {ORDER_STAGES.map((st, idx) => {
 const done = stageIdx >= idx;
 return (
-<div key={st} className={p-3 rounded-xl border text-center ${done ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'bg-[#FBF7F2] text-[#7D6C63] border-[#E8DCCB]'}}>
+<div key={st} className={'p-3 rounded-xl border text-center ' + (done ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'bg-[#FBF7F2] text-[#7D6C63] border-[#E8DCCB]')}>
 <div className="w-6 h-6 rounded-full mx-auto flex items-center justify-center text-[11px] font-bold mb-1.5 bg-white/20">
 {done ? <Check className="w-3.5 h-3.5" /> : idx + 1}
 </div>
@@ -152,7 +152,7 @@ return (
 <button
 key={t.id}
 onClick={() => setAccountTab(t.id)}
-className={w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium ${accountTab === t.id ? 'bg-[#5A1421] text-white' : 'text-[#261C1B] hover:bg-[#F5EFE6]'}}
+className={'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium ' + (accountTab === t.id ? 'bg-[#5A1421] text-white' : 'text-[#261C1B] hover:bg-[#F5EFE6]')}
 >
 <t.icon className="w-4 h-4" /> {t.label}
 </button>
@@ -243,7 +243,7 @@ return (
 <div key={f.q} className="bg-white rounded-2xl border border-[#E8DCCB] overflow-hidden">
 <button onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)} className="w-full p-5 text-left font-semibold text-[#420D17] flex justify-between items-center">
 <span>{f.q}</span>
-<ChevronDown className={w-4 h-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}} />
+<ChevronDown className={'w-4 h-4 transition-transform ' + (openFaq === idx ? 'rotate-180' : '')} />
 </button>
 {openFaq === idx && <div className="px-5 pb-5 text-sm text-[#7D6C63] leading-relaxed">{f.a}</div>}
 </div>
