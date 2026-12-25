@@ -56,7 +56,7 @@ Track Order
 }
 ​const handleSaveAddr = async (e) => {
 e.preventDefault();
-if (!newAddr.fullName || !/^[6-9]\d{9}/.test(newAddr.mobile) \vert{}\vert{} !/^[1-9]\d{5}/.test(newAddr.pin) || !newAddr.house) {
+if (!newAddr.fullName || !/^[6-9]\d{9}/.test(newAddr.mobile) || !/^[1-9]\d{5}/.test(newAddr.pin) || !newAddr.house) {
 return showToast('Please enter valid full name, 10-digit Indian mobile, address & 6-digit PIN.', 'warning');
 }
 const saved = await addAddress(newAddr);
