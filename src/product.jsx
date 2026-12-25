@@ -41,7 +41,7 @@ setPinMsg('Please enter a valid 6-digit Indian PIN code.');
 return;
 }
 const metro = ['6', '5', '4', '1'].includes(pin[0]);
-setPinMsg(Express insured delivery available to ${pin}! Estimated arrival: ${metro ? '3–4 business days' : '5–7 business days'}. COD & UPI eligible.);
+setPinMsg('Express insured delivery available to ' + pin + '! Estimated arrival: ' + (metro ? '3–4 business days' : '5–7 business days') + '. COD & UPI eligible.');
 };
 const submitReview = async (e) => {
 e.preventDefault();
@@ -69,7 +69,7 @@ return (
 <button
 key={lbl}
 onClick={() => setViewIdx(idx)}
-className={rounded-xl overflow-hidden border-2 transition-all ${viewIdx === idx ? 'border-[#5A1421] ring-2 ring-[#C6A15B]/40' : 'border-[#E8DCCB] opacity-75 hover:opacity-100'}}
+className={'rounded-xl overflow-hidden border-2 transition-all ' + (viewIdx === idx ? 'border-[#5A1421] ring-2 ring-[#C6A15B]/40' : 'border-[#E8DCCB] opacity-75 hover:opacity-100')}
 >
 <div className="aspect-[4/5]">
 <TextileArtwork color={selColor?.hex || '#5A1421'} accent="#D9B66B" viewIndex={idx} label={product.sku} />
@@ -114,7 +114,7 @@ Colour: <span className="text-[#8C6A26]">{selColor?.name}</span>
 <button
 key={c.name}
 onClick={() => setSelColor(c)}
-className={flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium ${selColor?.name === c.name ? 'border-[#5A1421] bg-[#F5EFE6]' : 'border-[#D8C5AD] bg-white'}}
+className={'flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium ' + (selColor?.name === c.name ? 'border-[#5A1421] bg-[#F5EFE6]' : 'border-[#D8C5AD] bg-white')}
 >
 <span className="w-4 h-4 rounded-full border border-black/10" style={{ backgroundColor: c.hex }} />
 {c.name}
@@ -129,7 +129,7 @@ className={flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-me
 <button
 key={s}
 onClick={() => setSelSize(s)}
-className={px-3.5 py-2 rounded-xl border text-xs font-semibold ${selSize === s ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'bg-white border-[#D8C5AD] text-[#261C1B]'}}
+className={'px-3.5 py-2 rounded-xl border text-xs font-semibold ' + (selSize === s ? 'bg-[#5A1421] text-white border-[#5A1421]' : 'bg-white border-[#D8C5AD] text-[#261C1B]')}
 >
 {s}
 </button>
@@ -175,7 +175,7 @@ onClick={() => toggleWishlist(product.id)}
 className="p-3 rounded-xl border border-[#D8C5AD] bg-white hover:bg-[#F5EFE6]"
 aria-label="Wishlist"
 >
-<Heart className={w-5 h-5 ${isWished ? 'fill-[#5A1421] text-[#5A1421]' : 'text-[#5A1421]'}} />
+<Heart className={'w-5 h-5 ' + (isWished ? 'fill-[#5A1421] text-[#5A1421]' : 'text-[#5A1421]')} />
 </button>
 </div>
 <form onSubmit={checkPin} className="bg-white rounded-2xl border border-[#E8DCCB] p-4">
@@ -203,7 +203,7 @@ className="flex-1 px-3 py-2 rounded-xl border border-[#D8C5AD] text-sm outline-n
 <button
 key={t.id}
 onClick={() => setTab(t.id)}
-className={pb-2.5 border-b-2 whitespace-nowrap ${tab === t.id ? 'border-[#5A1421] text-[#5A1421]' : 'border-transparent text-[#7D6C63]'}}
+className={'pb-2.5 border-b-2 whitespace-nowrap ' + (tab === t.id ? 'border-[#5A1421] text-[#5A1421]' : 'border-transparent text-[#7D6C63]')}
 >
 {t.label}
 </button>
@@ -244,7 +244,7 @@ className={pb-2.5 border-b-2 whitespace-nowrap ${tab === t.id ? 'border-[#5A1421
 <div key={s} className="flex items-center gap-2 text-xs mb-1.5">
 <span className="w-6 font-semibold">{s}★</span>
 <div className="flex-1 h-2 bg-[#F5EFE6] rounded-full overflow-hidden">
-<div className="h-full bg-[#C6A15B] rounded-full" style={{ width: ${s === 5 ? 78 : s === 4 ? 16 : s === 3 ? 4 : 1}% }} />
+<div className="h-full bg-[#C6A15B] rounded-full" style={{ width: (s === 5 ? 78 : s === 4 ? 16 : s === 3 ? 4 : 1) + '%' }} />
 </div>
 <span className="w-8 text-right text-[#7D6C63]">{s === 5 ? '78%' : s === 4 ? '16%' : s === 3 ? '4%' : '1%'}</span>
 </div>
@@ -253,8 +253,8 @@ className={pb-2.5 border-b-2 whitespace-nowrap ${tab === t.id ? 'border-[#5A1421
 <h3 className="text-xs font-bold uppercase tracking-wider text-[#420D17]">Write a Review</h3>
 <div className="flex gap-1">
 {[1, 2, 3, 4, 5].map((s) => (
-<button type="button" key={s} onClick={() => setRevRating(s)} aria-label={Rate ${s} stars}>
-<Star className={w-5 h-5 ${s <= revRating ? 'fill-[#C6A15B] text-[#C6A15B]' : 'text-[#D8C5AD]'}} />
+<button type="button" key={s} onClick={() => setRevRating(s)} aria-label={'Rate ' + s + ' stars'}>
+<Star className={'w-5 h-5 ' + (s <= revRating ? 'fill-[#C6A15B] text-[#C6A15B]' : 'text-[#D8C5AD]')} />
 </button>
 ))}
 </div>
