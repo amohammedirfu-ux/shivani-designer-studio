@@ -3,17 +3,17 @@ import {
 ShieldCheck, Lock, BarChart3, Layers, Package, Tag, Bell
 } from 'lucide-react';
 import { ORDER_STAGES, formatINR, useApp } from './core';
-export const AdminLoginPage = () => {
+​export const AdminLoginPage = () => {
 const { enterAdminDemo, isAdmin, navigate } = useApp();
 const [email, setEmail] = useState('');
 const [password, setPassword] = useState('');
-useEffect(() => {
+​useEffect(() => {
 if (isAdmin) {
 navigate('admin');
 }
 }, [isAdmin, navigate]);
-if (isAdmin) return null;
-return (
+​if (isAdmin) return null;
+​return (
 <div className="max-w-md mx-auto px-4 py-14">
 <div className="bg-white rounded-3xl border-2 border-[#C6A15B]/60 shadow-2xl overflow-hidden">
 <div className="bg-[#2B0C12] text-[#FBF7F2] p-6 text-center">
@@ -35,12 +35,12 @@ Sign In to Admin Dashboard
 </div>
 );
 };
-export const AdminDashboard = () => {
+​export const AdminDashboard = () => {
 const { isAdmin, navigate, products, orders, categories, coupons, updateOrderStatus, updateProductStock, addProduct, deleteProduct, addCoupon, notifications, exitAdminDemo } = useApp();
 const [tab, setTab] = useState('overview');
 const [newProd, setNewProd] = useState({ name: '', category: 'Silk Sarees', price: 9999, discountPrice: 7499, stock: 10, fabric: 'Pure Silk' });
 const [newCoup, setNewCoup] = useState({ code: '', value: 15, minCart: 1999, type: 'percent' });
-if (!isAdmin) {
+​if (!isAdmin) {
 return (
 <div className="max-w-lg mx-auto px-4 py-20 text-center">
 <Lock className="w-12 h-12 text-red-700 mx-auto mb-3" />
@@ -50,10 +50,10 @@ return (
 </div>
 );
 }
-const paidOrders = orders.filter((o) => o.paymentStatus === 'Paid');
+​const paidOrders = orders.filter((o) => o.paymentStatus === 'Paid');
 const totalRevenue = paidOrders.reduce((s, o) => s + (o.total || 0), 0);
 const lowStock = products.filter((p) => p.stock <= 5);
-return (
+​return (
 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E8DCCB]">
 <div>
@@ -65,7 +65,7 @@ return (
 <button onClick={exitAdminDemo} className="px-4 py-2 rounded-xl bg-[#420D17] text-white text-xs font-bold uppercase">Exit Admin</button>
 </div>
 </div>
-<div className="grid lg:grid-cols-12 gap-6">
+​<div className="grid lg:grid-cols-12 gap-6">
 <aside className="lg:col-span-3 bg-white rounded-2xl border border-[#E8DCCB] p-3 h-fit space-y-1">
 {[
 { id: 'overview', label: 'Overview & Reports', icon: BarChart3 },
@@ -77,13 +77,13 @@ return (
 <button
 key={t.id}
 onClick={() => setTab(t.id)}
-className={w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium ${tab === t.id ? 'bg-[#5A1421] text-white' : 'text-[#261C1B] hover:bg-[#F5EFE6]'}}
+className={'w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium ' + (tab === t.id ? 'bg-[#5A1421] text-white' : 'text-[#261C1B] hover:bg-[#F5EFE6]')}
 >
 <t.icon className="w-4 h-4" /> {t.label}
 </button>
 ))}
 </aside>
-<div className="lg:col-span-9 space-y-6">
+​<div className="lg:col-span-9 space-y-6">
 {tab === 'overview' && (
 <>
 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -109,7 +109,7 @@ return (
 <div key={c.id} className="flex items-center gap-3 text-xs">
 <span className="w-44 truncate font-medium">{c.name}</span>
 <div className="flex-1 h-2.5 bg-[#F5EFE6] rounded-full overflow-hidden">
-<div className="h-full bg-[#5A1421] rounded-full" style={{ width: ${Math.max(8, pct * 3)}% }} />
+<div className="h-full bg-[#5A1421] rounded-full" style={{ width: Math.max(8, pct * 3) + '%' }} />
 </div>
 <span className="w-12 text-right font-bold">{count}</span>
 </div>
@@ -119,7 +119,7 @@ return (
 </div>
 </>
 )}
-{tab === 'products' && (
+​{tab === 'products' && (
 <div className="space-y-6">
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-5 space-y-3">
 <h3 className="font-serif text-xl font-bold text-[#420D17]">Add New Product</h3>
@@ -144,7 +144,7 @@ className="px-5 py-2.5 rounded-xl bg-[#5A1421] text-white text-xs font-bold uppe
 + Publish Product
 </button>
 </div>
-<div className="bg-white rounded-2xl border border-[#E8DCCB] overflow-x-auto">
+​<div className="bg-white rounded-2xl border border-[#E8DCCB] overflow-x-auto">
 <table className="w-full text-xs text-left">
 <thead className="bg-[#F5EFE6] text-[#420D17] uppercase tracking-wider">
 <tr><th className="p-3">Product</th><th className="p-3">Category</th><th className="p-3">Price</th><th className="p-3">Stock</th><th className="p-3">Action</th></tr>
@@ -172,7 +172,7 @@ className="px-5 py-2.5 rounded-xl bg-[#5A1421] text-white text-xs font-bold uppe
 </div>
 </div>
 )}
-{tab === 'orders' && (
+​{tab === 'orders' && (
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-5 space-y-4">
 <h3 className="font-serif text-xl font-bold text-[#420D17]">Orders Management</h3>
 {orders.length === 0 ? <p className="text-sm text-[#7D6C63]">No orders yet.</p> : orders.map((o) => (
@@ -194,7 +194,7 @@ className="px-3 py-1.5 rounded-xl border border-[#D8C5AD] text-xs font-semibold 
 ))}
 </div>
 )}
-{tab === 'coupons' && (
+​{tab === 'coupons' && (
 <div className="space-y-4">
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-5 flex flex-wrap gap-3">
 <input placeholder="CODE" value={newCoup.code} onChange={(e) => setNewCoup({ ...newCoup, code: e.target.value.toUpperCase() })} className="px-3 py-2 rounded-xl border border-[#D8C5AD] text-xs uppercase" />
@@ -212,7 +212,7 @@ className="px-3 py-1.5 rounded-xl border border-[#D8C5AD] text-xs font-semibold 
 </div>
 </div>
 )}
-{tab === 'logs' && (
+​{tab === 'logs' && (
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-5 space-y-2.5">
 <h3 className="font-serif text-xl font-bold text-[#420D17]">Notifications Dispatch Log</h3>
 {notifications.length === 0 ? <p className="text-sm text-[#7D6C63]">No system logs yet.</p> : notifications.map((n) => (
