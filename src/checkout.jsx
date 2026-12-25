@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, XCircle, Printer, ShieldCheck } from 'lucide-react';
 import { INDIAN_STATES, formatINR, useApp } from './core';
-export const CheckoutPage = () => {
+​export const CheckoutPage = () => {
 const { cart, cartSummary, addresses, addAddress, placeOrder, navigate, showToast, appliedCoupon } = useApp();
 const [step, setStep] = useState(1);
 const [selAddrId, setSelAddrId] = useState(addresses[0]?.id || '');
@@ -15,7 +15,7 @@ const [bank, setBank] = useState('HDFC Bank');
 const [gatewayModal, setGatewayModal] = useState(false);
 const [processing, setProcessing] = useState(false);
 const [confirmedOrder, setConfirmedOrder] = useState(null);
-if (cart.length === 0 && !confirmedOrder) {
+​if (cart.length === 0 && !confirmedOrder) {
 return (
 <div className="max-w-xl mx-auto px-4 py-20 text-center">
 <h2 className="font-serif text-3xl font-bold text-[#420D17]">No items to checkout</h2>
@@ -23,11 +23,11 @@ return (
 </div>
 );
 }
-if (confirmedOrder) {
+​if (confirmedOrder) {
 return (
 <div className="max-w-3xl mx-auto px-4 py-12">
 <div className="bg-white rounded-3xl border border-[#C6A15B]/60 p-8 shadow-xl text-center">
-<div className={w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 ${confirmedOrder.paymentStatus === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}}>
+<div className={'w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 ' + (confirmedOrder.paymentStatus === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800')}>
 {confirmedOrder.paymentStatus === 'Paid' ? <CheckCircle2 className="w-9 h-9" /> : <XCircle className="w-9 h-9" />}
 </div>
 <h1 className="font-serif text-3xl font-bold text-[#420D17]">
@@ -54,7 +54,7 @@ Track Order
 </div>
 );
 }
-const handleSaveAddr = async (e) => {
+​const handleSaveAddr = async (e) => {
 e.preventDefault();
 if (!newAddr.fullName || !/^[6-9]\d{9}/.test(newAddr.mobile) \vert{}\vert{} !/^[1-9]\d{5}/.test(newAddr.pin) || !newAddr.house) {
 return showToast('Please enter valid full name, 10-digit Indian mobile, address & 6-digit PIN.', 'warning');
@@ -65,8 +65,8 @@ setSelAddrId(saved.id);
 setShowNewForm(false);
 }
 };
-const activeAddress = addresses.find((a) => a.id === selAddrId) || (newAddr.fullName ? newAddr : null);
-const executePayment = async (simulateSuccess) => {
+​const activeAddress = addresses.find((a) => a.id === selAddrId) || (newAddr.fullName ? newAddr : null);
+​const executePayment = async (simulateSuccess) => {
 setProcessing(true);
 await new Promise((r) => setTimeout(r, 900));
 const order = await placeOrder({
@@ -79,7 +79,7 @@ setProcessing(false);
 setGatewayModal(false);
 if (order) setConfirmedOrder(order);
 };
-return (
+​return (
 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#420D17] mb-6">Secure Checkout</h1>
 <div className="grid lg:grid-cols-12 gap-8">
@@ -89,17 +89,17 @@ return (
 <button
 key={lbl}
 onClick={() => idx + 1 <= step && setStep(idx + 1)}
-className={px-3 py-1.5 rounded-full ${step === idx + 1 ? 'bg-[#5A1421] text-white' : step > idx + 1 ? 'bg-[#C6A15B]/30 text-[#420D17]' : 'bg-[#E8DCCB]/50 text-[#7D6C63]'}}
+className={'px-3 py-1.5 rounded-full ' + (step === idx + 1 ? 'bg-[#5A1421] text-white' : step > idx + 1 ? 'bg-[#C6A15B]/30 text-[#420D17]' : 'bg-[#E8DCCB]/50 text-[#7D6C63]')}
 >
 {lbl}
 </button>
 ))}
 </div>
-{step === 1 && (
+​{step === 1 && (
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-6 space-y-4">
 <h2 className="font-serif text-2xl font-bold text-[#420D17]">Delivery Address</h2>
 {addresses.map((a) => (
-<label key={a.id} className={block p-4 rounded-xl border cursor-pointer ${selAddrId === a.id ? 'border-[#5A1421] bg-[#FBF7F2]' : 'border-[#E8DCCB]'}}>
+<label key={a.id} className={'block p-4 rounded-xl border cursor-pointer ' + (selAddrId === a.id ? 'border-[#5A1421] bg-[#FBF7F2]' : 'border-[#E8DCCB]')}>
 <div className="flex items-start gap-3">
 <input type="radio" checked={selAddrId === a.id} onChange={() => setSelAddrId(a.id)} className="mt-1 accent-[#5A1421]" />
 <div className="text-sm">
@@ -140,7 +140,7 @@ Continue to Review
 </div>
 </div>
 )}
-{step === 2 && (
+​{step === 2 && (
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-6 space-y-4">
 <h2 className="font-serif text-2xl font-bold text-[#420D17]">Review Order</h2>
 <div className="text-xs bg-[#FBF7F2] rounded-xl p-3 border border-[#E8DCCB]">
@@ -160,7 +160,7 @@ Proceed to Payment
 </button>
 </div>
 )}
-{step === 3 && (
+​{step === 3 && (
 <div className="bg-white rounded-2xl border border-[#E8DCCB] p-6 space-y-4">
 <h2 className="font-serif text-2xl font-bold text-[#420D17]">Select Payment Method</h2>
 <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
@@ -177,7 +177,7 @@ Proceed to Payment
 <button
 key={m.id}
 onClick={() => setPayMethod(m.id)}
-className={p-4 rounded-xl border text-left ${payMethod === m.id ? 'border-[#5A1421] bg-[#FBF7F2] ring-1 ring-[#C6A15B]' : 'border-[#E8DCCB]'}}
+className={'p-4 rounded-xl border text-left ' + (payMethod === m.id ? 'border-[#5A1421] bg-[#FBF7F2] ring-1 ring-[#C6A15B]' : 'border-[#E8DCCB]')}
 >
 <div className="font-bold text-sm text-[#420D17]">{m.label}</div>
 <div className="text-[11px] text-[#7D6C63]">{m.sub}</div>
@@ -206,7 +206,7 @@ Pay {formatINR(cartSummary.grandTotal)} via Razorpay Sandbox
 </div>
 )}
 </div>
-<div className="lg:col-span-4 bg-white rounded-2xl border border-[#E8DCCB] p-5 h-fit space-y-3 text-sm">
+​<div className="lg:col-span-4 bg-white rounded-2xl border border-[#E8DCCB] p-5 h-fit space-y-3 text-sm">
 <h3 className="font-serif text-xl font-bold text-[#420D17] border-b border-[#F5EFE6] pb-2">Price Details</h3>
 <div className="flex justify-between"><span>Items ({cart.length})</span><span>{formatINR(cartSummary.subtotal)}</span></div>
 {cartSummary.couponDiscount > 0 && <div className="flex justify-between text-emerald-800"><span>Coupon Discount</span><span>-{formatINR(cartSummary.couponDiscount)}</span></div>}
@@ -216,7 +216,7 @@ Pay {formatINR(cartSummary.grandTotal)} via Razorpay Sandbox
 </div>
 </div>
 </div>
-{gatewayModal && (
+​{gatewayModal && (
 <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
 <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#C6A15B]/50">
 <div className="bg-[#420D17] text-white p-5 flex items-center justify-between">
